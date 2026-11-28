@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, Playfair_Display } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -81,6 +82,11 @@ export default function RootLayout({
       className={`${inter.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white">
+        <Script
+          src="https://metricas.profbt.com.br/script.js"
+          data-website-id="dff7a254-d996-483d-8f80-b675573b6375"
+          strategy="afterInteractive"
+        />
         <JsonLd data={schoolSchema()} />
         <Header />
         <main className="flex-1">{children}</main>
